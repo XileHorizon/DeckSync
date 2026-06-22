@@ -1,0 +1,111 @@
+{
+  "Name": "Stream Deck Sync",
+  "Version": "0.4.0.0",
+  "Author": "Kevin McComas",
+  "Actions": [
+    {
+      "Name": "Sync Dial",
+      "UUID": "com.kevinmccomas.streamdeck-sync.cycle",
+      "Icon": "imgs/actions/cycle/icon",
+      "Tooltip": "Rotate to page through a synced profile on another Stream Deck. Press to go home.",
+      "PropertyInspectorPath": "ui/cycle.html",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$X1",
+        "TriggerDescription": {
+          "Rotate": "Next / previous page on follower",
+          "Push": "Home (page 1) on follower",
+          "Touch": "Refresh page indicator"
+        }
+      },
+      "States": [
+        {
+          "Image": "imgs/actions/cycle/key",
+          "TitleAlignment": "middle"
+        }
+      ]
+    }
+  ],
+  "Profiles": [
+    {
+      "Name": "Sync_Slot_A_MK2",
+      "DeviceType": 0,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "Sync_Slot_B_MK2",
+      "DeviceType": 0,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "Sync_Slot_C_MK2",
+      "DeviceType": 0,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "Sync_Slot_D_MK2",
+      "DeviceType": 0,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "Sync_Slot_E_MK2",
+      "DeviceType": 0,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "Sync_Slot_F_MK2",
+      "DeviceType": 0,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "Sync_Slot_A_Galleon",
+      "DeviceType": 12,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "Sync_Slot_B_Galleon",
+      "DeviceType": 12,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    },
+    {
+      "Name": "Sync_Slot_C_Galleon",
+      "DeviceType": 12,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    }
+  ],
+  "Category": "Stream Deck Sync",
+  "CategoryIcon": "imgs/plugin/category-icon",
+  "CodePath": "bin/plugin.js",
+  "Description": "Use a dial to page through a synced profile on another Stream Deck. Optionally mirror the page change on the controller deck too.",
+  "Icon": "imgs/plugin/marketplace",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.5"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "20",
+    "Debug": "enabled"
+  },
+  "UUID": "com.kevinmccomas.streamdeck-sync"
+}
