@@ -30,56 +30,14 @@
   ],
   "Profiles": [
     {
-      "Name": "Sync_Slot_A_MK2",
-      "DeviceType": 0,
-      "Readonly": false,
-      "DontAutoSwitchWhenInstalled": true
-    },
-    {
-      "Name": "Sync_Slot_B_MK2",
-      "DeviceType": 0,
-      "Readonly": false,
-      "DontAutoSwitchWhenInstalled": true
-    },
-    {
-      "Name": "Sync_Slot_C_MK2",
-      "DeviceType": 0,
-      "Readonly": false,
-      "DontAutoSwitchWhenInstalled": true
-    },
-    {
-      "Name": "Sync_Slot_D_MK2",
-      "DeviceType": 0,
-      "Readonly": false,
-      "DontAutoSwitchWhenInstalled": true
-    },
-    {
-      "Name": "Sync_Slot_E_MK2",
-      "DeviceType": 0,
-      "Readonly": false,
-      "DontAutoSwitchWhenInstalled": true
-    },
-    {
-      "Name": "Sync_Slot_F_MK2",
-      "DeviceType": 0,
-      "Readonly": false,
-      "DontAutoSwitchWhenInstalled": true
-    },
-    {
-      "Name": "Sync_Slot_A_Galleon",
+      "Name": "Profile_2_Galleon",
       "DeviceType": 12,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     },
     {
-      "Name": "Sync_Slot_B_Galleon",
-      "DeviceType": 12,
-      "Readonly": false,
-      "DontAutoSwitchWhenInstalled": true
-    },
-    {
-      "Name": "Sync_Slot_C_Galleon",
-      "DeviceType": 12,
+      "Name": "Profile_3_MK2",
+      "DeviceType": 0,
       "Readonly": false,
       "DontAutoSwitchWhenInstalled": true
     }

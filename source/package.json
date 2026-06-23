@@ -9,7 +9,8 @@
     "watch": "rollup -c -w --watch.onEnd=\"streamdeck restart com.kevinmccomas.streamdeck-sync\"",
     "package": "streamdeck pack com.kevinmccomas.streamdeck-sync.sdPlugin -o ./dist --force",
     "link": "streamdeck link com.kevinmccomas.streamdeck-sync.sdPlugin",
-    "restart": "streamdeck restart com.kevinmccomas.streamdeck-sync"
+    "restart": "streamdeck restart com.kevinmccomas.streamdeck-sync",
+    "scan-profiles": "node scripts/profile-scanner.mjs"
   },
   "author": "Kevin McComas",
   "license": "MIT",
@@ -23,6 +24,7 @@
     "@rollup/plugin-typescript": "^12.1.0",
     "@tsconfig/node20": "^20.1.4",
     "@types/node": "^20.16.0",
+    "adm-zip": "^0.5.17",
     "rollup": "^4.24.0",
     "rollup-plugin-copy": "^3.5.0",
     "tslib": "^2.7.0",
