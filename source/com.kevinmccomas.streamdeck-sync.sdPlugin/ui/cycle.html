@@ -4,37 +4,35 @@
     <meta charset="utf-8" />
     <title>Stream Deck Sync — Settings</title>
     <script src="https://sdpi-components.dev/releases/v3/sdpi-components.js"></script>
-    <style>
-      .hint { display:block; font-size:11px; color:#999; padding:4px 0 8px 0; line-height:1.4; }
-      .status { padding:6px 8px; margin:6px 0; border-radius:4px; font-size:11px; }
-      .status.ok   { background:#1c3d20; color:#9ae8a7; }
-      .status.warn { background:#3d2f1c; color:#ffd28a; }
-      .status.err  { background:#3d1c1c; color:#ff9a9a; }
-      code { background:#222; padding:1px 4px; border-radius:3px; }
-    </style>
+     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <div id="status" class="status warn">Loading…</div>
 
-    <sdpi-item label="Follower deck">
-      <sdpi-select setting="followerDeviceId" id="follower-select" placeholder="Pick deck to control…">
+    <sdpi-item label="Controller slot">
+      <sdpi-select setting="controllerProfile" id="controller-profile-select" placeholder="Select Controllers Profile">
       </sdpi-select>
     </sdpi-item>
-    <span class="hint">The Stream Deck whose pages will be scrolled by this dial.</span>
+
+    <sdpi-item label="Follower deck">
+      <sdpi-select setting="followerDeviceId" id="follower-select" placeholder="Select Deck to Control">
+      </sdpi-select><span class="hint">The Stream Deck whose pages will be scrolled by this dial.</span>
+    </sdpi-item>
 
     <sdpi-item label="Synced profile slot">
-      <sdpi-select setting="followerProfile" id="profile-select" placeholder="Pick a slot…">
-      </sdpi-select>
+      <sdpi-select setting="followerProfile" id="profile-select" placeholder="Select Followers Profile"></sdpi-select> 
+      <span class="hint">If your profile is missing you may have to rerun the installer.</span>
     </sdpi-item>
-    <span class="hint">
-      Plugin-owned profile. The SDK forbids switching to user-created profiles, so you must use one of
-      these slots and customize it like a normal profile in Stream Deck software.
-    </span>
+
+    <sdpi-item label="Mirror controller">
+      <sdpi-checkbox setting="mirrorController" default="true" label="Also page this deck through a slot"></sdpi-checkbox>
+      <span class="hint">When on, the controller deck (the one this dial lives on) pages through its own slot at the same time as the follower.</span>
+    </sdpi-item>
 
     <sdpi-item label="Pages in slot">
       <sdpi-range setting="pageCount" min="1" max="20" step="1" default="3" showlabels></sdpi-range>
+      <span class="hint">Set this to match how many pages you've built in the slot. If it doesn't match, the dial will scroll past empty pages or stop early.</span>
     </sdpi-item>
-    <span class="hint">Set this to match how many pages you've built in the slot. If it doesn't match, the dial will scroll past empty pages or stop early.</span>
 
     <sdpi-item label="Steps per page">
       <sdpi-range setting="stepsPerPage" min="1" max="8" step="1" default="1" showlabels></sdpi-range>
@@ -45,17 +43,7 @@
     </sdpi-item>
 
     <hr style="border:0; border-top:1px solid #333; margin:12px 0;">
-
-    <sdpi-item label="Mirror controller">
-      <sdpi-checkbox setting="mirrorController" label="Also page this deck through a slot"></sdpi-checkbox>
-    </sdpi-item>
-    <span class="hint">When on, the controller deck (the one this dial lives on) pages through its own slot at the same time as the follower.</span>
-
-    <sdpi-item label="Controller slot">
-      <sdpi-select setting="controllerProfile" id="controller-profile-select" placeholder="Pick a slot for this deck…">
-      </sdpi-select>
-    </sdpi-item>
-
+    
     <details style="margin-top:12px;">
       <summary style="cursor:pointer; font-size:11px; color:#aaa;">Available profile slots</summary>
       <div id="slot-debug" style="font-size:11px; color:#888; padding:6px 0; line-height:1.5;"></div>
@@ -80,8 +68,13 @@
       };
 
       const SLOTS = [
-        { name: "Profile_2_Galleon", deviceType: 12, label: "Profile 2 (Galleon 100 SD)" },
-        { name: "Profile_3_MK2", deviceType: 0, label: "Profile 3 (Stream Deck MK.2)" },
+        { name: "Sync_Slot_A_MK2", deviceType: 0, label: "Sync_Slot_A (Stream Deck MK.2)" },
+        { name: "Default_Profile_MK2", deviceType: 0, label: "Default Profile (Stream Deck MK.2)" },
+        { name: "Profile_1_MK2", deviceType: 0, label: "Profile 1 (Stream Deck MK.2)" },
+        { name: "Profile_1_Galleon", deviceType: 12, label: "Profile 1 (Galleon 100 SD)" },
+        { name: "Sync_Slot_A_Galleon", deviceType: 12, label: "Sync_Slot_A (Galleon 100 SD)" },
+        { name: "Galleon_Default_Windows_Galleon", deviceType: 12, label: "Galleon Default Windows (Galleon 100 SD)" },
+        { name: "WinTools_MK2", deviceType: 0, label: "WinTools (Stream Deck MK.2)" },
       ];
 
       function setStatus(level, html) {
