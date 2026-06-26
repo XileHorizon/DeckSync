@@ -35,7 +35,7 @@ npm install
 npm run build
 npm run link      # symlinks into Stream Deck's Plugins dir + restarts SD
 npm run watch     # auto-rebuild + restart while iterating
-npm run package   # produce dist/com.kevinmccomas.streamdeck-sync.streamDeckPlugin
+npm run package   # produce dist/com.kevinmccomas.syncdeck.streamDeckPlugin
 ```
 
 ## Debugging "the plugin didn't load"
@@ -43,8 +43,8 @@ npm run package   # produce dist/com.kevinmccomas.streamdeck-sync.streamDeckPlug
 If the controller doesn't show up / settings PI says "controller not detected":
 
 1. Open the plugin log:
-   - **Windows:** `%appdata%\Elgato\StreamDeck\logs\Plugins\com.kevinmccomas.streamdeck-sync.0.log`
-   - **macOS:** `~/Library/Logs/ElgatoStreamDeck/Plugins/com.kevinmccomas.streamdeck-sync.0.log`
+   - **Windows:** `%appdata%\Elgato\StreamDeck\logs\Plugins\com.kevinmccomas.syncdeck.0.log`
+   - **macOS:** `~/Library/Logs/ElgatoStreamDeck/Plugins/com.kevinmccomas.syncdeck.0.log`
 2. Look for `[sync] plugin booting (v0.2.0)`. If absent, the plugin didn't launch (manifest/Node issue).
 3. Look for `[sync] devices on connect: [...]`. That confirms what the plugin sees.
 
@@ -60,7 +60,7 @@ The PI also has an "Available profile slots" expander showing every connected de
 ```
 src/plugin.ts             # entry, registers, logs boot + devices
 src/actions/cycle.ts      # CycleAction (rotate/down/touch + switchToProfile)
-com.kevinmccomas.streamdeck-sync.sdPlugin/
+com.kevinmccomas.syncdeck.sdPlugin/
 ├── manifest.json         # action + plugin-owned profile slots
 ├── ui/cycle.html         # Property Inspector (slot picker + status)
 ├── imgs/                 # placeholder icons

@@ -1,5 +1,5 @@
 {
-  "name": "streamdeck-sync",
+  "name": "syncdeck",
   "version": "0.1.0",
   "description": "Use one Stream Deck's dial to cycle profiles in lockstep across multiple Stream Decks.",
   "main": "com.kevinmccomas.streamdeck-sync.sdPlugin/bin/plugin.js",

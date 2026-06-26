@@ -1,5 +1,5 @@
 node_modules/
 dist/
-com.kevinmccomas.streamdeck-sync.sdPlugin/bin/
+com.kevinmccomas.syncdeck.sdPlugin/bin/
 *.log
 .DS_Store

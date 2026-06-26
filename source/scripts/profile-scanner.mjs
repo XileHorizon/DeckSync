@@ -57,7 +57,7 @@ for (let i = 0; i < args.length; i++) {
 // ---------------------------------------------------------------------------
 const SCRIPT_DIR = path.dirname(new URL(import.meta.url).pathname);
 const PROJECT_ROOT = path.resolve(SCRIPT_DIR, '..');
-const SD_PLUGIN_DIR = path.join(PROJECT_ROOT, 'com.kevinmccomas.streamdeck-sync.sdPlugin');
+const SD_PLUGIN_DIR = path.join(PROJECT_ROOT, 'com.kevinmccomas.syncdeck.sdPlugin');
 const MANIFEST_PATH = path.join(SD_PLUGIN_DIR, 'manifest.json');
 const CYCLE_HTML_PATH = path.join(SD_PLUGIN_DIR, 'ui', 'cycle.html');
 
